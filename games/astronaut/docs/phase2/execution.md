@@ -8,7 +8,7 @@ Implements `design.md` (phase 2). Each milestone is one branch made from the lat
 | P2 | Levels 2 and 3: jumping, riding, the first star | 17/10 | Done |
 | P3 | Levels 4 and 5: platforming, the climb, the rocket | 27/10 | Done |
 | P4 | Sounds and a full-run polish | 1/11 | Done |
-| P5 | Two new levels (walk left, switchback climb) and the renumbering to 7 | after the spec change, before the next playtest | Not started |
+| P5 | Two new levels (walk left, switchback climb) and the renumbering to 7 | after the spec change, before the next playtest | Done |
 
 The targets leave about two weeks before 18/11 for your own playtesting. If time runs short, level 4 is cut first (spec).
 
@@ -101,3 +101,13 @@ All four milestones are built and verified by simulation. Timings were left as d
 - From level 3's pit he can sometimes hop onto the plank beside its path and ride across; the plank is still the only way over.
 - The step back up from level 5's catch platform to P3 is blocked for about 2 s each cycle while the elevator rests at its bottom stop.
 - The two up-2-tile jumps allow about 0.16 s of late coyote jump, a bit less than the full 0.2 s.
+
+## Status: P5 done
+
+Levels 3 and 4 are built to the design layouts unchanged and verified by simulation with real inputs. Seven levels run in order, with panel slots 0, 0, 0, 0, 1, 2, 3. Measured:
+- Level 3: the jump window between stones is about 0.58 s (202 px), though the late end is only about 16 px past the edge, because a later jump overshoots a stone into the next 1-tile gap. That drop is harmless.
+- Level 4: the open takeoff stretch on P2 for the jump to P3 is about 120 px (about 0.34 s of walking), and he can also press jump at the P3 wall and climb over. A jump from under the low roof peaks at about 102 px and lands back on P2, so he just retries.
+
+Known, accepted behaviours:
+- In level 3 a late jump can overshoot onto the next gap's floor; he climbs out as a 1-tile step.
+- Levels 5-7 were checked in the loop by teleporting to stars and goals, not by real-input routes (those were checked in P2-P4).
