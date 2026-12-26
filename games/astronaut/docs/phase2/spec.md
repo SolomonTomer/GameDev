@@ -45,12 +45,14 @@ Rules for laying out every level:
 | 1 | Walking | Flat ground, nothing else. Start on the left, flag on the right. | 0 | Flag, awake |
 | 2 | Jumping | A few low hurdles, then a short staircase. Every rise is at most 1 tile. | 0 | Flag, awake |
 | 3 | Walking and jumping to the left | Start on the right, flag on the left. A row of wide stepping stones with 1-tile gaps, to cross leftward. | 0 | Flag, awake |
-| 4 | Climbing back and forth | A zigzag tower: wide ledges alternate left and right, 2 tiles higher each time, with a 2-tile gap between them. He walks to a ledge's end, turns around and jumps the other way. The flag is on the top ledge. | 0 | Flag, awake |
+| 4 | Climbing back and forth | A switchback: he climbs rightward over a few ledges, each 2 tiles higher, then turns around and jumps back leftward over a 2-tile gap onto the top ledge, where the flag is. | 0 | Flag, awake |
 | 5 | Waiting and riding; counting to 1 | One moving platform he rides over a wide gap, and 1 star. | 1 | Flag, off until the star |
 | 6 | Platforming; counting to 2 | A short sequence of platforms at different heights with small gaps, and 2 stars. | 2 | Flag, off until both |
 | 7 | Everything; counting to 3 | The climb: stepping platforms, a moving platform, 3 stars, and the rocket on the top ledge. | 3 | Rocket |
 
 Level 7 is the phase 1 world re-laid out for the new jump: the old climb used 3-tile rises. Levels 3 and 4 are new; levels 1, 2 and 5-7 are the five levels already built. Exact layouts for levels 3 and 4 are decided in the design phase.
+
+Level 4 is a switchback rather than a strict left-right zigzag. With 2-tile steps and 2-tile gaps, every ledge in a zigzag would hang over the spot he jumps from on the ledge two steps below it, so an early jump would bump his head. A switchback has one turn-around, at the top, and the top ledge hangs only over the start of the step below it, so the last two tiles before the jump-off stay clear.
 
 ## Flags
 

@@ -33,7 +33,8 @@ Also:
 - **Headroom:** where two platforms overlap horizontally, leave at least 5 open tiles between the lower surface and the upper platform's underside. A full jump lifts his 90 px body 175 px.
 - **Under moving planks:** wherever a plank can pass over a surface he can stand on, leave at least 104 px of space, so a plank never presses down on him (his body is 90 px).
 - **Slab thickness:** a platform floating only 1 tile above the floor is a wall he can't walk under. Such a platform is built as a solid box down to the floor.
-- **Falling:** a fall lands somewhere he can climb back from using only the moves above.
+- **Falling:** a fall lands somewhere he can climb back from using only the moves above. That includes never walling in a stretch of floor: a box built down to the floor must not seal off a region.
+- **Overhangs:** a platform 4 tiles above another (the closest two stacked 2-tile steps get) leaves 3 open tiles, so a jump under it is cut short at about 100 px, less than a 2-tile step needs. So where one platform overhangs another, the last 2 tiles before a jump-off must be clear of it. Level 4 is laid out around this.
 
 ## Scene structure
 
@@ -51,14 +52,14 @@ levels/level_N.tscn (one per level, root has level.gd)
 ├─ Terrain (TileMapLayer)                floor, walls, platforms
 ├─ MovingPlatform (instances, 0-1)
 ├─ Stars (Node2D)                        the level's Star instances (0-3)
-├─ Goal (a Flag instance, or the Rocket in level 5)
+├─ Goal (a Flag instance, or the Rocket in level 7)
 └─ Player (instance)                     placed at the level's start
 ```
 
 **Main** (`main.gd`):
-- `@export var levels: Array[PackedScene]` holds the five level scenes in order, set in `main.tscn`. The order is data, not code. ([PackedScene](https://docs.godotengine.org/en/stable/classes/class_packedscene.html) is a saved scene that can be instanced at runtime.)
+- `@export var levels: Array[PackedScene]` holds the seven level scenes in order, set in `main.tscn`. The order is data, not code. ([PackedScene](https://docs.godotengine.org/en/stable/classes/class_packedscene.html) is a saved scene that can be instanced at runtime.)
 - `_load_level(index)` frees the current level, instances the next one, adds it under Main, calls `level.setup(stars_panel)` and connects `level.completed`.
-- On `completed`: fade to black (0.35 s), load the next level (wrapping from 5 back to 1), fade in (0.35 s).
+- On `completed`: fade to black (0.35 s), load the next level (wrapping from 7 back to 1), fade in (0.35 s).
 - Esc still quits.
 - Loading a fresh instance is the reset, as reloading the scene was in phase 1, so there is still no reset code.
 
@@ -79,7 +80,7 @@ levels/level_N.tscn (one per level, root has level.gd)
 - **Structure:** an Area2D with an AnimatedSprite2D. Its frames are cut from the Kenney sheet with [AtlasTexture](https://docs.godotengine.org/en/stable/classes/class_atlastexture.html), which displays one region of a larger image: `flag_off` (1040, 130) and `flag_red_a`/`_b` (1105, 130 and 0, 195). No new image files.
 - **Size:** drawn at 2x (128 px tall) so it reads as a goal next to the 90 px astronaut. The origin is at the foot of the pole, so placing it means putting it on the ground.
 - **Animations:** `off` (one frame), `wave` (two frames, 4 fps), and the celebration, which is `wave` at a faster speed.
-- **`@export var awake_at_start: bool`:** true in levels 1-2, which have no stars. The flag then starts waving silently.
+- **`@export var awake_at_start: bool`:** true in levels 1-4, which have no stars. The flag then starts waving silently.
 - **`set_ready()`:** swaps to `wave` with a quick squash-and-stretch pop, a sparkle burst (reusing `rocket/art/sparkle.svg`) and the flag-raise sound.
 - **Body enters while off:** emits `needs_stars`. The flag itself does nothing, so there is no "no" gesture.
 - **Body enters while awake, only once:**
@@ -115,7 +116,26 @@ levels/level_N.tscn (one per level, root has level.gd)
 - Stairs: columns 20-21 on row 15, then columns 22-23 boxed from row 14, then a plateau at columns 24-28 boxed from row 13.
 - Flag on the plateau at column 27, at (1760, 832), awake.
 
-**Level 3: ride, and 1 star.**
+**Level 3: walk left over stepping stones (new).** No stars. He starts on the floor at column 27, (1760, 979), on the right.
+- **Start floor:** columns 25-28, level with the floor.
+- **Stones:** six 3-wide boxes built from row 15 down to the floor, so each top is 1 tile up (y 960): columns 21-23, 17-19, 13-15, 9-11, 5-7 and 1-3. The last stone ends against the left wall, so running at full speed stops on it.
+- **Gaps:** one tile each (columns 24, 20, 16, 12, 8 and 4). A gap is floor level, so falling in is a 1-tile step back out and costs nothing. Each jump across is 1 tile wide and the same height, 26% of the flat reach, so the window to press jump is about half a second.
+- **Flag:** on the last stone at column 2, at (160, 960), awake.
+- **Decor:** a bush at column 25 on the start floor; nothing on the stones.
+- **Checks:** every step is 1 tile up or down. Nothing overhangs.
+
+**Level 4: switchback climb (new).** No stars. He starts on the floor at column 2, (160, 979), on the left.
+- **P1:** columns 4-8, a box from row 14 to the floor (top y 896, up 2 from the floor).
+- **P2:** columns 11-15, a 1-tile slab on row 12 (top y 768). Gap 2 (columns 9-10), up 2.
+- **P3:** columns 16-20, a box on rows 10-12 sitting on P2's right end (top y 640). Up 2, no gap. Its underside is open, 192 px above the floor, so the floor under P2 and P3 is walkable end to end and the right-hand floor is not walled in.
+- **Q (the top ledge):** columns 1-13, a 1-tile slab on row 8 (top y 512), against the left wall. He turns around on P3, jumps left over columns 14-15 (gap 2) and up 2.
+- **Flag:** on Q at column 3, at (224, 512), awake.
+- **Overhangs:** Q is 4 tiles above P2 over columns 11-13, so those three tiles of P2 are under a low roof. P2's last two tiles (columns 14-15, where he jumps up to P3) are clear. A jump from the first of the three covered tiles falls short and he simply tries again. Q is 6 tiles above P1, so P1 and the P1-to-P2 jump are clear.
+- **Falls:** from P2, P3 or Q he lands on the floor and the way back is P1, 2 tiles up from the floor. Under P2 and P3 the floor is open (192 px), so nothing is walled in.
+- **Decor:** a bush on the right-hand floor at column 24; nothing on the ledges.
+- **Checks:** the simulation measures the takeoff window on P2 (the margin this level lives or dies on) and the left jump from P3 to Q.
+
+**Level 5: ride, and 1 star.** (Built as level 3 in P2; becomes `level_5.tscn`.)
 - **Left plateau:** columns 1-8, boxed from row 14. He starts on it at column 3, (224, 851).
 - **Pit:** columns 9-20 down to the floor.
 - **Right plateau:** columns 21-28, boxed from row 13. Its pit wall is 3 tiles high, so it can only be reached by riding.
@@ -127,7 +147,7 @@ levels/level_N.tscn (one per level, root has level.gd)
 - **Flag:** on the right plateau at column 26, at (1696, 832), off until the star.
 - **Checks:** a fall into the pit lands on the floor, and the left wall is a 2-tile step back up (he climbs it while the plank is away, which is more practice at waiting). Under the plank's lowest point there are 104 px.
 
-**Level 4: platforming, and 2 stars.**
+**Level 6: platforming, and 2 stars.** (Built as level 4 in P3; becomes `level_6.tscn`.)
 - **Route:**
   1. A step at column 4 on row 15.
   2. A: columns 5-9, boxed from row 14.
@@ -138,7 +158,7 @@ levels/level_N.tscn (one per level, root has level.gd)
 - **Flag:** on D at column 27, at (1760, 704), off until both stars.
 - **Checks:** no platforms overlap. Any fall lands on the floor, and the way back up starts at the step.
 
-**Level 5: climb, 3 stars and the rocket.**
+**Level 7: climb, 3 stars and the rocket.** (Built as level 5 in P3; becomes `level_7.tscn`.)
 - **Route:**
   1. P1: columns 4-8, boxed from row 14. Up 2 from the floor.
   2. P2: columns 11-14 on row 12. Gap 2, up 2.
@@ -169,7 +189,7 @@ These are starting layouts. Each is checked by simulation and adjusted in its mi
   - the goal is reached;
   - the goal stays off until every star is collected;
   - each required jump is reachable, with its margin logged.
-- The sequence is checked end to end: level 1 → 2 → 3 → 4 → 5 → the rocket launch → level 1, with a fresh level each time and the panel showing the right number of slots.
+- The sequence is checked end to end: level 1 → 2 → 3 → 4 → 5 → 6 → 7 → the rocket launch → level 1, with a fresh level each time and the panel showing the right number of slots.
 - A full-resolution render of each level, for you to judge.
 - No new automated tests.
 
@@ -179,3 +199,7 @@ These are starting layouts. Each is checked by simulation and adjusted in its mi
 - **Player-only triggers:** the Flag and the Star ignore any body that isn't the `Player`. The flag's area touches the floor tiles at its foot, which otherwise counted as a body entering.
 - **Gravity while controls are off:** `Player` still falls and lands when controls are disabled, so touching the flag mid-jump lands him before the hop (`celebrate()` waits for the floor). Input stays ignored.
 - **Sounds:** synthesized, see Art and audio.
+
+## Renumbering (7 levels)
+
+The five built levels keep their layouts and move up two places: `level_3.tscn` → `level_5.tscn`, `level_4.tscn` → `level_6.tscn`, `level_5.tscn` → `level_7.tscn` (`git mv`, so history follows). Level scenes reference no other level, so only `main.tscn`'s `levels` array changes (7 entries, in order). The two new scenes are `level_3.tscn` and `level_4.tscn`, built like levels 1-2: Decor and Terrain layers, an awake Flag, no stars (an empty `Stars` node, so the panel hides).

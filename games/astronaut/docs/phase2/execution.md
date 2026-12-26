@@ -8,6 +8,7 @@ Implements `design.md` (phase 2). Each milestone is one branch made from the lat
 | P2 | Levels 2 and 3: jumping, riding, the first star | 17/10 | Done |
 | P3 | Levels 4 and 5: platforming, the climb, the rocket | 27/10 | Done |
 | P4 | Sounds and a full-run polish | 1/11 | Done |
+| P5 | Two new levels (walk left, switchback climb) and the renumbering to 7 | after the spec change, before the next playtest | Not started |
 
 The targets leave about two weeks before 18/11 for your own playtesting. If time runs short, level 4 is cut first (spec).
 
@@ -76,7 +77,25 @@ Steps:
 
 Playtest: the whole game from boot, twice in a row. Does it feel like one journey, and does he want to go again?
 
-## Status: phase 2 done
+## P5 — Levels 3 and 4: walking left, and the switchback climb
+
+Added after the first playtest (spec: 7 levels). One branch from `main`, one PR.
+
+Steps:
+1. Rename `level_5.tscn` → `level_7.tscn`, `level_4.tscn` → `level_6.tscn`, `level_3.tscn` → `level_5.tscn`, in that order, with `git mv`.
+2. Build `levels/level_3.tscn` (the stepping stones, flag on the left, awake) and `levels/level_4.tscn` (P1, P2, P3, the top ledge Q, awake flag on Q) from the design's layouts. Neither has stars.
+3. Set `main.tscn`'s `levels` to the seven scenes in order. Update the stale "level 3/4/5" mentions in comments and docs.
+4. Verify:
+   - headless check;
+   - the playtester runs level 3 and level 4 with real inputs: holds a direction and presses jump a little early and a little late, and logs the margin of every jump;
+   - level 4: measure how many pixels of P2 allow a successful jump to P3, and confirm a jump from under the low roof fails safely;
+   - a fall from every level 3 and 4 platform can be climbed back out of, and nothing is walled in;
+   - the whole loop 1 → 7 → the launch → 1, with the right number of panel slots (0, 0, 0, 0, 1, 2, 3);
+   - full-resolution renders of levels 3 and 4.
+
+Playtest: does he get across the stones going left? In level 4, does he understand turning around at the top? Does early jumping still frustrate him?
+
+## Status: phase 2 done (before P5)
 
 All four milestones are built and verified by simulation. Timings were left as designed: the flag celebration is about 2 s plus a 0.35 s fade each way, the rocket launch takes 3.6 s, and nothing dragged in the full-run simulation. Known, accepted behaviours:
 - From level 3's pit he can sometimes hop onto the plank beside its path and ride across; the plank is still the only way over.
