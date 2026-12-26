@@ -1,0 +1,32 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://levels/level.gd" id="1_lfnxh"]
+[ext_resource type="TileSet" path="res://world/tiles.tres" id="2_ofchu"]
+[ext_resource type="PackedScene" path="res://flag/flag.tscn" id="3_jq78i"]
+[ext_resource type="Script" path="res://flag/flag.gd" id="4_lsnkt"]
+[ext_resource type="PackedScene" path="res://player/player.tscn" id="5_wj73x"]
+[ext_resource type="Script" path="res://player/player.gd" id="6_0unm6"]
+[ext_resource type="Resource" path="res://player/movement_tuning.tres" id="7_q42ux"]
+
+[node name="Level" type="Node2D" unique_id=1784778229]
+script = ExtResource("1_lfnxh")
+
+[node name="Decor" type="TileMapLayer" parent="." unique_id=1139892158]
+tile_map_data = PackedByteArray("AAAEAA8A//////////8KAA8A//////////8OAA8A//////////8SAA8A//////////8ZAA8AAAANAAEAAAA=")
+tile_set = ExtResource("2_ofchu")
+
+[node name="Terrain" type="TileMapLayer" parent="." unique_id=789123355]
+tile_map_data = PackedByteArray("AAAAABAAAAAIAAkAAAABABAAAAALAAkAAAACABAAAAALAAkAAAADABAAAAALAAkAAAAEABAAAAALAAkAAAAFABAAAAALAAkAAAAGABAAAAALAAkAAAAHABAAAAALAAkAAAAIABAAAAALAAkAAAAJABAAAAALAAkAAAAKABAAAAALAAkAAAALABAAAAALAAkAAAAMABAAAAALAAkAAAANABAAAAALAAkAAAAOABAAAAALAAkAAAAPABAAAAALAAkAAAAQABAAAAALAAkAAAARABAAAAALAAkAAAASABAAAAALAAkAAAATABAAAAALAAkAAAAUABAAAAALAAkAAAAVABAAAAALAAkAAAAWABAAAAALAAkAAAAXABAAAAALAAkAAAAYABAAAAALAAkAAAAZABAAAAALAAkAAAAaABAAAAALAAkAAAAbABAAAAALAAkAAAAcABAAAAALAAkAAAAdABAAAAAIAAkAAAAAAAAAAAAKAAkAAAAdAAAAAAAJAAkAAAAAAAEAAAAKAAkAAAAdAAEAAAAJAAkAAAAAAAIAAAAKAAkAAAAdAAIAAAAJAAkAAAAAAAMAAAAKAAkAAAAdAAMAAAAJAAkAAAAAAAQAAAAKAAkAAAAdAAQAAAAJAAkAAAAAAAUAAAAKAAkAAAAdAAUAAAAJAAkAAAAAAAYAAAAKAAkAAAAdAAYAAAAJAAkAAAAAAAcAAAAKAAkAAAAdAAcAAAAJAAkAAAAAAAgAAAAKAAkAAAAdAAgAAAAJAAkAAAAAAAkAAAAKAAkAAAAdAAkAAAAJAAkAAAAAAAoAAAAKAAkAAAAdAAoAAAAJAAkAAAAAAAsAAAAKAAkAAAAdAAsAAAAJAAkAAAAAAAwAAAAKAAkAAAAdAAwAAAAJAAkAAAAAAA0AAAAKAAkAAAAdAA0AAAAJAAkAAAAAAA4AAAAKAAkAAAAdAA4AAAAJAAkAAAAAAA8AAAAKAAkAAAAdAA8AAAAJAAkAAAAIAA8A//////////8MAA8A//////////8QAA8A//////////8RAA8AAAABAAoAAAAUAA8A//////////8VAA8AAAABAAoAAAAWAA4A//////////8XAA4A//////////8WAA8AAAACAAoAAAAXAA8AAAAFAAoAAAAYAA0A//////////8ZAA0A//////////8aAA0A//////////8bAA0A//////////8cAA0A//////////8YAA4A//////////8ZAA4A//////////8aAA4A//////////8bAA4A//////////8cAA4A//////////8YAA8A//////////8ZAA8A//////////8aAA8A//////////8bAA8A//////////8cAA8A//////////8SAA8AAAACAAoAAAATAA8AAAAFAAoAAAANAA8AAAABAAoAAAAOAA8AAAACAAoAAAAPAA8AAAAFAAoAAAAJAA8AAAABAAoAAAAKAA8AAAACAAoAAAALAA8AAAAFAAoAAAAFAA8AAAABAAoAAAAGAA8AAAACAAoAAAAHAA8AAAAFAAoAAAABAA8AAAABAAoAAAACAA8AAAACAAoAAAADAA8AAAAFAAoAAAA=")
+tile_set = ExtResource("2_ofchu")
+
+[node name="Stars" type="Node2D" parent="." unique_id=1170985829]
+
+[node name="Goal" type="Area2D" parent="." unique_id=1996726006 instance=ExtResource("3_jq78i")]
+position = Vector2(160, 960)
+script = ExtResource("4_lsnkt")
+awake_at_start = true
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=822597631 instance=ExtResource("5_wj73x")]
+position = Vector2(1760, 979)
+script = ExtResource("6_0unm6")
+tuning = ExtResource("7_q42ux")
